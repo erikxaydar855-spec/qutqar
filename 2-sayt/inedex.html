@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avtomobil Texnik Ko'rikni Kuzatish Tizimi</title>
+    <script type="text/javascript" nonce="eebf876237d64469b0bde87a04b" src="//local.adguard.org?ts=1755868950358&amp;type=content-script&amp;dmn=private-us-east-1.manuscdn.com&amp;pth=%2FsessionFile%2FOc3u8dW7ylyB7SWvEnTtIi%2Fsandbox%2FP35p5BsayWUeyEDMOUbyJb_1755874039760_na1fn_L2hvbWUvdWJ1bnR1L2luZGV4.html%3FPolicy%3DeyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvT2MzdThkVzd5bHlCN1NXdkVuVHRJaS9zYW5kYm94L1AzNXA1QnNheVdVZXlFRE1PVWJ5SmJfMTc1NTg3NDAzOTc2MF9uYTFmbl9MMmh2YldVdmRXSjFiblIxTDJsdVpHVjQuaHRtbCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5ODc2MTYwMH19fV19%26Key-Pair-Id%3DK2HSFNDJXOU9YS%26Signature%3DXrne1sTTnpi3yvT0bx34fYfsnafzFaF37aKT9vdvTsTDWa9EnI6~UL79tBd5a1E9NaZGPCI0bMkjK2e4b8n9n65Gj1PYjJifxI-GTdyjOVgVIO4zbI~edm9~YFp9HHp4-N4Y7-HQ2y2gxj1ap0zJMZRL9vgfBd2uDyF-BPbKnkrIgshl068-ShBi9ie3SCzIeGekTLOxSXjLQXxefhog53lGVzoqyum0UcGLQxueSEp0sHFbrL0-zn3xLtzCUW2DzBHZiZZDsnRIDolrP8C-awIpvlwZIkRvPwV2hfizqZDjps3vegDrV2093Mzh4DozoEaq2sx4xVmmiQvT0Cs9LA__&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script>
+<script type="text/javascript" nonce="eebf876237d64469b0bde87a04b" src="//local.adguard.org?ts=1755868950358&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script><link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Avtomobil Texnik Ko'rikni Kuzatish Tizimi</h1>
+            <p>Avtomobillaringizning texnik ko'rik ma'lumotlarini boshqaring</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Add New Inspection Form -->
+            <section class="form-section">
+                <h2>Yangi Ko'rik Ma'lumotini Qo'shish</h2>
+                <form id="inspectionForm" class="inspection-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="make">Avtomobil Markasi:</label>
+                            <input type="text" id="make" name="make" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="model">Modeli:</label>
+                            <input type="text" id="model" name="model" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="year">Ishlab Chiqarilgan Yili:</label>
+                            <input type="number" id="year" name="year" min="1900" max="2025" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="licensePlate">Davlat Raqami:</label>
+                            <input type="text" id="licensePlate" name="licensePlate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inspectionDate">Ko'rik Sanasi:</label>
+                            <input type="date" id="inspectionDate" name="inspectionDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="result">Ko'rik Natijasi:</label>
+                            <select id="result" name="result" required>
+                                <option value="">Tanlang...</option>
+                                <option value="O'tdi">O'tdi</option>
+                                <option value="O'tmadi">O'tmadi</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="notes">Izohlar:</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Qo'shimcha izohlar..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Saqlash</button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary">Bekor Qilish</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Search and Filter Section -->
+            <section class="filter-section">
+                <h2>Qidiruv va Filtrlash</h2>
+                <div class="filter-controls">
+                    <div class="search-group">
+                        <label for="searchInput">Qidiruv:</label>
+                        <input type="text" id="searchInput" placeholder="Davlat raqami, marka yoki model bo'yicha qidiring...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="resultFilter">Natija bo'yicha filtrlash:</label>
+                        <select id="resultFilter">
+                            <option value="">Barchasi</option>
+                            <option value="O'tdi">O'tdi</option>
+                            <option value="O'tmadi">O'tmadi</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="dateFilter">Sana bo'yicha filtrlash:</label>
+                        <select id="dateFilter">
+                            <option value="">Barchasi</option>
+                            <option value="today">Bugun</option>
+                            <option value="week">Bu hafta</option>
+                            <option value="month">Bu oy</option>
+                            <option value="year">Bu yil</option>
+                        </select>
+                    </div>
+                    
+                    <button id="clearFilters" class="btn btn-secondary">Filtrlarni Tozalash</button>
+                </div>
+            </section>
+
+            <!-- Inspections List -->
+            <section class="list-section">
+                <div class="list-header">
+                    <h2>Ko'riklar Ro'yxati</h2>
+                    <div class="list-stats">
+                        <span id="totalCount">Jami: 0</span>
+                        <span id="passedCount">O'tdi: 0</span>
+                        <span id="failedCount">O'tmadi: 0</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="inspectionsTable" class="inspections-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Marka</th>
+                                <th>Model</th>
+                                <th>Yil</th>
+                                <th>Davlat Raqami</th>
+                                <th>Ko'rik Sanasi</th>
+                                <th>Natija</th>
+                                <th>Izohlar</th>
+                                <th>Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inspectionsTableBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="noDataMessage" class="no-data-message" style="display: none;">
+                        <p>Hech qanday ko'rik ma'lumoti topilmadi.</p>
+                        <p>Yuqoridagi formadan yangi ma'lumot qo'shing.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Avtomobil Texnik Ko'rikni Kuzatish Tizimi. Barcha huquqlar himoyalangan.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Confirmation -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Tasdiqlash</h3>
+            <p id="confirmMessage">Bu amalni bajarishni xohlaysizmi?</p>
+            <div class="modal-actions">
+                <button id="confirmYes" class="btn btn-danger">Ha</button>
+                <button id="confirmNo" class="btn btn-secondary">Yo'q</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
